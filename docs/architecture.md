@@ -123,17 +123,17 @@ These resolve the High and Medium findings in [design-review.md](./design-review
 
 | Finding | Resolution |
 |---|---|
-| H-1 `Not Found` placement | Provisional. `Not Found` is written only inside managed regions. Narrative gaps are reported, not written. Required sections get tool-owned regions. |
-| H-2 Fork report job | Provisional. Removed for v1. Fork PRs do not run the tool. |
+| H-1 `Not Found` placement | Confirmed. `Not Found` is written only inside managed regions. Narrative gaps are reported, not written. Required sections get tool-owned regions. |
+| H-2 Fork report job | Confirmed. Removed for v1. Fork PRs do not run the tool. |
 | H-3 Trust boundary | Config and the managed doc list come from the base ref. |
 | H-4 Diff base | Full-history checkout. Unreachable or all-zero bases are handled explicitly. |
 | H-5 Push race | Concurrency group. A rejected push restarts from the new head. |
 | H-6 Write target | Commits go to the branch that triggered the run. Protection, signing, and read-only-token rejections are reported, not retried. Dependabot runs in report-only mode. |
 | H-7 Loop guard | Push with `GITHUB_TOKEN`, plus `paths-ignore`. No author check and no skip marker. |
-| M-1 to M-17 | Resolved in the data flow, component table, and workflow sections above. M-10 (cap) is provisional: a neutral warning, and the check passes. |
+| M-1 to M-17 | Resolved in the data flow, component table, and workflow sections above. M-10 (cap) is confirmed: a neutral warning, and the check passes. |
 
 ## Open Items
 
 1. **OD-1, content generation.** Deterministic is recommended. The renderer and pipeline do not depend on the choice.
-2. **Provisional decisions.** H-1, H-2, and M-10 need your confirmation. If you choose differently, the affected steps in the data flow change.
-3. **Requirements sync.** [requirements.md](./requirements.md) is not yet updated. FR-1, FR-6, FR-7, NFR-2, NFR-4, EC-3, EC-7, and EC-8 need to match this document. New requirements are needed for EC-9 to EC-20 and for the trust, concurrency, and timeout behavior above.
+2. **Confirmed decisions.** H-1, H-2, and M-10 are confirmed. H-6 (whether a rejected write fails or passes the check) is still open.
+3. **Requirements sync.** [requirements.md](./requirements.md) is aligned with this document (FR-1 to FR-10, NFR-1 to NFR-9, EC-1 to EC-20).
